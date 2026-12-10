@@ -91,10 +91,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="max-w-xl text-lg text-ink-1"
           >
-            MCA student and React Native developer intern at BSES Rajdhani Power Limited,
-            shipping full-stack products end-to-end. Now extending that foundation into
-            AI/ML - not starting from zero, but building on production engineering
-            experience.
+            {profile.heroTagline}
           </motion.p>
 
           <motion.div

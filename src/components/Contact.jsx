@@ -3,20 +3,18 @@ import { motion } from 'framer-motion'
 import {
   FiAlertCircle,
   FiCheck,
+  FiDownload,
   FiGithub,
-  FiInstagram,
   FiLinkedin,
   FiMail,
   FiMapPin,
   FiSend,
 } from 'react-icons/fi'
-import { USERNAME } from '../hooks/useGithub.js'
 import { profile } from '../data/profile.js'
 
 const socials = [
-  { icon: FiGithub, label: 'GitHub', href: `https://github.com/${USERNAME}` },
+  { icon: FiGithub, label: 'GitHub', href: profile.githubUrl },
   { icon: FiLinkedin, label: 'LinkedIn', href: profile.linkedinUrl },
-  { icon: FiInstagram, label: 'Instagram', href: profile.instagramUrl },
   ...(profile.email ? [{ icon: FiMail, label: 'Email', href: `mailto:${profile.email}` }] : []),
 ]
 
@@ -183,6 +181,31 @@ export default function Contact() {
                 <Icon /> {label}
               </a>
             ))}
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              </span>
+              <p className="text-sm font-medium text-ink-0">Available for internships · 2026–27</p>
+            </div>
+
+            <ul className="mt-4 space-y-2.5 text-sm text-ink-2">
+              <li className="flex justify-between"><span>Response time</span><span className="text-ink-0">Within 24 hrs</span></li>
+              <li className="flex justify-between"><span>Currently</span><span className="text-ink-0">SDE Intern @ PRISH</span></li>
+              <li className="flex justify-between"><span>Time zone</span><span className="text-ink-0">IST (UTC+5:30)</span></li>
+              <li className="flex justify-between"><span>Interested in</span><span className="text-ink-0">Full-stack · AI Agents</span></li>
+            </ul>
+
+            <a
+              href="/resume.pdf"
+              download
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-accent/40 py-2.5 text-sm text-accent hover:bg-accent/10"
+            >
+              <FiDownload /> Download Resume
+            </a>
           </div>
         </motion.div>
       </div>

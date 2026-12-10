@@ -24,25 +24,40 @@ export default function TechStack() {
             <h3 className="mb-5 font-mono text-sm uppercase tracking-wider text-accent">
               {group.label}
             </h3>
-            <div className="space-y-4">
-              {group.skills.map((skill) => (
-                <div key={skill.name}>
-                  <div className="mb-1.5 flex items-center justify-between text-sm">
-                    <span className="text-ink-1">{skill.name}</span>
-                    <span className="font-mono text-xs text-ink-2">{skill.level}%</span>
+            {group.label === 'AI' ? (
+              <div className="space-y-4">
+                {group.skills.map(({ name, level }) => (
+                  <div key={name}>
+                    <div className="mb-1.5 flex items-center justify-between text-sm">
+                      <span className="text-ink-1">{name}</span>
+                      <span className="font-mono text-xs text-ink-2">{level}%</span>
+                    </div>
+                    <div
+                      className="h-1.5 w-full overflow-hidden rounded-full bg-white/5"
+                      role="progressbar"
+                      aria-label={`${name} progress`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={level}
+                    >
+                      <motion.div
+                        className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${level}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.9, ease: 'easeOut' }}
+                      />
+                    </div>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
-                    <motion.div
-                      className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.9, ease: 'easeOut' }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span key={skill} className="chip">{skill}</span>
+                ))}
+              </div>
+            )}
           </motion.div>
         ))}
       </div>

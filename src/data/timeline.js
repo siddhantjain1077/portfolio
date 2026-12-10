@@ -1,38 +1,51 @@
 export const experience = [
   {
-    role: 'React Native Developer Intern',
-    org: 'BSES Rajdhani Power Limited',
-    duration: 'Internship',
+    role: 'Technical Intern',
+    org: 'PRISH Accounting & Auditing LLC',
+    duration: '23 Nov 2026 – Present',
+    subtitle: 'AI Agent Development & Odoo Integration',
     points: [
-      'Built and maintained cross-platform mobile screens in React Native, working directly with production data flows used by field operations.',
-      'Integrated REST APIs to sync real-time data between the mobile app and backend services, reducing manual reporting steps.',
-      'Collaborated with senior engineers on code reviews, debugging, and Git-based version control workflows in a live enterprise codebase.',
-      'Translated feature requirements from non-technical stakeholders into working UI components under real deadlines.',
+      'Developing AI-powered business agents, including UI development for a Sales AI Agent and the automation workflows that support it.',
+      'Building Odoo integrations for WhatsApp and SMTP email, including connectors and end-to-end messaging workflows.',
+      'Handling Meta Business verification and configuration required to enable production-ready WhatsApp messaging.',
+      'Collaborating with the team to deliver business-automation features that streamline customer communication and sales operations.',
     ],
-    stack: ['React Native', 'JavaScript', 'REST APIs', 'Git'],
+    stack: ['AI Agents', 'Odoo', 'WhatsApp Business API', 'SMTP'],
+  },
+  {
+    role: 'App Developer Intern',
+    org: 'BSES Rajdhani Power Limited',
+    duration: 'June 2025 – July 2025',
+    subtitle: 'AMPS App with API Integration | New Delhi',
+    points: [
+      'Designed and deployed the AMPS (Automated Metering & Processing System) App to streamline utility data management across multiple backend APIs, reducing manual data retrieval steps.',
+      "Built the application interface with real-time API connectivity to internal backend databases, ensuring data consistency under the supervision of the IT department's General Manager.",
+      'Delivered the complete project within an 8-week window, meeting all technical requirements and signing off with senior engineering staff approval.',
+    ],
+    stack: ['JavaScript', 'REST APIs', 'Git'],
   },
 ]
 
 export const education = [
   {
     degree: 'Master of Computer Applications (MCA)',
-    institution: 'In Progress',
-    duration: 'Current',
-    detail: 'Deepening foundations in advanced computing, data structures, and system design while self-directing a parallel curriculum in cloud and AI/ML.',
+    institution: 'Birla Institute of Technology (BIT), Noida',
+    duration: '2026 – 2028',
+    detail: 'First Year | Expected Graduation: 2028',
   },
   {
     degree: 'Bachelor of Computer Applications (BCA)',
-    institution: 'JIIT Noida',
-    duration: 'Completed',
-    detail: 'Built a strong foundation in programming, databases, and software engineering fundamentals. Developed PulseAPI and other full-stack projects as coursework extensions.',
+    institution: 'Jaypee Institute of Information Technology (JIIT), Noida',
+    duration: 'Sept 2022 – May 2026',
+    detail: 'B.C.A. (Bachelor of Computer Applications)',
   },
 ]
 
 export const roadmap = [
   {
     stage: 'Now',
-    title: 'MCA + Full-Stack Depth',
-    detail: 'Sharpening React/Node fundamentals, system design basics, and shipping PulseAPI as a portfolio-grade project.',
+    title: 'AI Agents, Odoo & Dev Sphere',
+    detail: 'Building AI agents and Odoo automation at PRISH while developing Dev Sphere.',
   },
   {
     stage: 'Next',

@@ -1,47 +1,43 @@
-// Edit proficiency (0-100) and add/remove entries as your skills grow.
 export const skillGroups = [
   {
+    label: 'Languages',
+    skills: ['JavaScript', 'Java', 'Python', 'C'],
+  },
+  {
     label: 'Frontend',
-    skills: [
-      { name: 'React.js', level: 85 },
-      { name: 'React Native', level: 80 },
-      { name: 'JavaScript (ES6+)', level: 85 },
-      { name: 'HTML5', level: 90 },
-      { name: 'CSS3 / Tailwind', level: 85 },
-    ],
+    skills: ['React.js', 'Next.js', 'HTML5', 'CSS3', 'XML (Android)'],
   },
   {
     label: 'Backend',
-    skills: [
-      { name: 'Node.js', level: 75 },
-      { name: 'Express.js', level: 25 },
-      { name: 'REST APIs', level: 80 },
-      { name: 'Java', level: 65 },
-    ],
+    skills: ['Node.js', 'Express.js', 'FastAPI', 'REST API design', 'JWT authentication'],
   },
   {
     label: 'Database',
-    skills: [
-      { name: 'MongoDB', level: 25 },
-      { name: 'SQL', level: 70 },
-    ],
+    skills: ['MySQL', 'PostgreSQL'],
   },
   {
-    label: 'Tools',
-    skills: [
-      { name: 'Git', level: 85 },
-      { name: 'GitHub', level: 85 },
-      { name: 'VS Code', level: 90 },
-      { name: 'Postman', level: 80 },
-    ],
+    label: 'Mobile',
+    skills: ['Android SDK (Java)', 'React Native'],
   },
   {
-    label: 'Currently Learning',
+    label: 'Integrations',
+    skills: ['Odoo', 'WhatsApp Business messaging', 'SMTP email'],
+  },
+  {
+    label: 'Tools & Platforms',
+    skills: ['Git', 'GitHub', 'Docker', 'AWS (EC2)', 'Render', 'Postman', 'Android Studio', 'Vercel', 'Railway'],
+  },
+  {
+    label: 'Design',
+    skills: ['UI/UX Design', 'Graphic Design', 'Video Editing'],
+  },
+  {
+    label: 'AI',
     skills: [
-      { name: 'Data Structures & Algorithms', level: 0 },
-      { name: 'AWS', level: 0 },
+      { name: 'Data Structures & Algorithms', level: 30 },
+      { name: 'AWS', level: 40 },
       { name: 'Azure', level: 0 },
-      { name: 'Machine Learning', level: 0 },
+      { name: 'Machine Learning', level: 35 },
       { name: 'LLMs & Generative AI', level: 0 },
     ],
   },

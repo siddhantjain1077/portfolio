@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { FiGithub, FiExternalLink, FiStar, FiGitBranch } from 'react-icons/fi'
 import { useGithub, USERNAME } from '../hooks/useGithub.js'
+import { featuredProjects } from '../data/projects.js'
 
 const FILTERS = ['All', 'React', 'JavaScript', 'Mobile Apps', 'Backend', 'AI']
 
@@ -49,9 +50,7 @@ function ProjectCard({ repo, featured }) {
           <span className="flex items-center gap-1"><FiGitBranch size={12} /> {repo.forks_count}</span>
         </div>
       </div>
-      <p className="mt-2 flex-1 text-sm text-ink-2">
-        {repo.description || 'No description provided yet — add one on GitHub to showcase this project here.'}
-      </p>
+      {repo.description && <p className="mt-2 flex-1 text-sm text-ink-2">{repo.description}</p>}
       <div className="mt-4 flex flex-wrap gap-2">
         {repo.language && <span className="chip">{repo.language}</span>}
         {tags.map((t) => (
@@ -67,16 +66,67 @@ function ProjectCard({ repo, featured }) {
         >
           <FiGithub size={15} /> Code
         </a>
+        {repo.homepage && (
+          <a
+            href={repo.homepage}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 text-sm text-ink-1 transition-colors hover:text-accent"
+          >
+            <FiExternalLink size={15} /> Live Demo
+          </a>
+        )}
+      </div>
+    </motion.div>
+  )
+}
+
+function FeaturedProjectCard({ project }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5 }}
+      className="glass glass-hover flex h-full flex-col p-6 ring-1 ring-accent/30"
+    >
+      <span className="mb-3 w-fit rounded-full bg-accent/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-accent">
+        Featured
+      </span>
+      <h3 className="text-lg font-medium text-ink-0">{project.title}</h3>
+      <p className="mt-2 text-sm text-ink-2">{project.summary}</p>
+      <ul className="mt-4 flex-1 space-y-2 text-sm text-ink-1">
+        {project.points.map((point) => (
+          <li key={point} className="flex gap-2">
+            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+            {point}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {project.stack.map((item) => <span key={item} className="chip">{item}</span>)}
+      </div>
+      <div className="mt-5 flex flex-wrap items-center gap-4">
         <a
-          href={repo.homepage || repo.html_url}
+          href={project.githubUrl}
           target="_blank"
           rel="noreferrer"
           className="flex items-center gap-1.5 text-sm text-ink-1 transition-colors hover:text-accent"
         >
-          <FiExternalLink size={15} /> {repo.homepage ? 'Live Demo' : 'Demo (add link)'}
+          <FiGithub size={15} /> GitHub
         </a>
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 text-sm text-ink-1 transition-colors hover:text-accent"
+          >
+            <FiExternalLink size={15} /> Live Demo
+          </a>
+        )}
       </div>
-    </motion.div>
+    </motion.article>
   )
 }
 
@@ -96,18 +146,19 @@ export default function Projects() {
       <span className="eyebrow">// projects</span>
       <h2 className="text-3xl font-semibold md:text-4xl">Things I&apos;ve built</h2>
       <p className="mt-4 max-w-2xl text-ink-1">
-        Pulled live from{' '}
-        <a
-          href={`https://github.com/${USERNAME}`}
-          target="_blank"
-          rel="noreferrer"
-          className="text-accent underline-offset-4 hover:underline"
-        >
+        Featured projects, followed by the live repository feed from{' '}
+        <a href={`https://github.com/${USERNAME}`} target="_blank" rel="noreferrer" className="text-accent underline-offset-4 hover:underline">
           github.com/{USERNAME}
-        </a>. PulseAPI and other active builds surface here automatically as they&apos;re
-        updated.
+        </a>.
       </p>
 
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
+        {featuredProjects.map((project) => (
+          <FeaturedProjectCard key={project.title} project={project} />
+        ))}
+      </div>
+
+      <h3 className="mt-14 text-xl font-medium text-ink-0">GitHub repository feed</h3>
       <div className="mt-8 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
           <button

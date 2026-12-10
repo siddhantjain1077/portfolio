@@ -1,4 +1,4 @@
-import { FiArrowUp, FiGithub, FiInstagram, FiLinkedin, FiMail } from 'react-icons/fi'
+import { FiArrowUp, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 import { USERNAME } from '../hooks/useGithub.js'
 import { profile } from '../data/profile.js'
 
@@ -55,15 +55,6 @@ export default function Footer() {
               className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-ink-1 transition-colors hover:border-accent/50 hover:text-accent"
             >
               <FiLinkedin size={16} />
-            </a>
-            <a
-              href={profile.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-ink-1 transition-colors hover:border-accent/50 hover:text-accent"
-            >
-              <FiInstagram size={16} />
             </a>
             {profile.email && (
               <a

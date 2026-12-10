@@ -28,6 +28,7 @@ export default function Experience() {
                 <span className="chip">{job.duration}</span>
               </div>
               <p className="mt-1 font-mono text-sm text-accent">{job.org}</p>
+              {job.subtitle && <p className="mt-2 text-sm text-ink-1">{job.subtitle}</p>}
 
               <ul className="mt-4 space-y-2 text-sm text-ink-1">
                 {job.points.map((p) => (

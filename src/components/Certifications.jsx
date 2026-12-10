@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FiAward, FiExternalLink, FiX } from 'react-icons/fi'
+import { FiAward, FiExternalLink, FiLinkedin, FiX } from 'react-icons/fi'
 import { categories, certifications } from '../data/certifications.js'
 
 export default function Certifications() {
@@ -125,6 +125,16 @@ export default function Certifications() {
                   className="btn-ghost mt-6 w-full"
                 >
                   <FiExternalLink /> View Credential
+                </a>
+              )}
+              {active.linkedinPostUrl && (
+                <a
+                  href={active.linkedinPostUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-ghost mt-3 w-full"
+                >
+                  <FiLinkedin /> View LinkedIn Post
                 </a>
               )}
             </motion.div>
